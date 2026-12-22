@@ -1,0 +1,1213 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AFSE · Superhero Trading Card Album",
+    "version": "1.0.0",
+    "description": "Web and Mobile Programming course project. Use sample data and IDs from your local database. The Marvel Comics API has been retired. Operations that require character data may fail."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/marvel/characters": {
+      "get": {
+        "tags": [
+          "Marvel"
+        ],
+        "summary": "Browse or search the original Marvel character catalog",
+        "description": "",
+        "parameters": [
+          {
+            "name": "nameStartsWith",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching characters"
+          },
+          "400": {
+            "description": "Invalid search filters"
+          },
+          "502": {
+            "description": "The Marvel service is unavailable"
+          },
+          "503": {
+            "description": "Marvel API keys are not configured"
+          }
+        }
+      }
+    },
+    "/marvel/characters/{id}": {
+      "get": {
+        "tags": [
+          "Marvel"
+        ],
+        "summary": "Get details for a character",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Character details"
+          },
+          "400": {
+            "description": "Invalid character ID"
+          },
+          "404": {
+            "description": "Character not found"
+          },
+          "502": {
+            "description": "The Marvel service is unavailable"
+          },
+          "503": {
+            "description": "Marvel API keys are not configured"
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "Login/Register"
+        ],
+        "summary": "Log in and retrieve the account summary",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register": {
+      "post": {
+        "tags": [
+          "Login/Register"
+        ],
+        "summary": "Create an account with an empty album",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shop": {
+      "get": {
+        "tags": [
+          "Shop"
+        ],
+        "summary": "List available packs, gem bundles and current offers",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Shop"
+        ],
+        "summary": "Buy a card pack or add a gem bundle to the cart",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/shop"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cart": {
+      "get": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "List the gem bundles in the cart",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/cart/increase": {
+      "put": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Add one more bundle to a cart entry",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cart/decrease": {
+      "put": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Reduce the quantity of a gem bundle by one",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cart/delete": {
+      "delete": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Remove a gem bundle from the cart",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/buy": {
+      "post": {
+        "tags": [
+          "Packs"
+        ],
+        "summary": "Simulate checkout and credit the purchased gems",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/buy"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory": {
+      "get": {
+        "tags": [
+          "Packs"
+        ],
+        "summary": "List unopened packs",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/open": {
+      "put": {
+        "tags": [
+          "Packs"
+        ],
+        "summary": "Open a pack and add the cards to the album",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "502": {
+            "description": "Marvel character data is unavailable"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/open"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/heroes": {
+      "get": {
+        "tags": [
+          "Album"
+        ],
+        "summary": "Search owned cards by character name",
+        "description": "",
+        "parameters": [
+          {
+            "name": "heroName",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/trade/new": {
+      "post": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "Offer duplicates of one or two characters for a missing card",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/tradeNew"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usertrades": {
+      "get": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "List your open trade offers",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/trade/delete": {
+      "delete": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "Cancel an offer and return the reserved cards",
+        "description": "",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tradeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/trades": {
+      "get": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "List compatible trades or view a specific offer",
+        "description": "",
+        "parameters": [
+          {
+            "name": "tradeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/trade/accept": {
+      "put": {
+        "tags": [
+          "Trades"
+        ],
+        "summary": "Accept a trade with another collector",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "502": {
+            "description": "Marvel character data is unavailable"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/tradeAccept"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/album": {
+      "get": {
+        "tags": [
+          "Album"
+        ],
+        "summary": "Get one page of the album",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/sell": {
+      "put": {
+        "tags": [
+          "Album"
+        ],
+        "summary": "Sell duplicate cards for gems",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sell"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Get profile details",
+        "description": "",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Update the profile",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "502": {
+            "description": "Marvel character data is unavailable"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/profileUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "Delete the account and its open offers",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/profileDelete"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/create": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create a standard or limited-time pack",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/adminCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/login": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Check administrator privileges",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/adminLogin"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "login": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "demo_afse"
+          },
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "register": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "demo_afse"
+          },
+          "favhero": {
+            "type": "number",
+            "example": 1009368
+          },
+          "email": {
+            "type": "string",
+            "example": "demo@example.com"
+          },
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          }
+        },
+        "required": [
+          "username",
+          "favhero",
+          "email",
+          "password"
+        ]
+      },
+      "shop": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "packId": {
+            "type": "string",
+            "example": "000000000000000000000002"
+          }
+        },
+        "required": [
+          "userId",
+          "packId"
+        ]
+      },
+      "cart": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "packId": {
+            "type": "string",
+            "example": "000000000000000000000002"
+          }
+        },
+        "required": [
+          "userId",
+          "packId"
+        ]
+      },
+      "buy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "open": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "packId": {
+            "type": "string",
+            "example": "000000000000000000000002"
+          }
+        },
+        "required": [
+          "userId",
+          "packId"
+        ]
+      },
+      "tradeNew": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "request": {
+            "type": "number",
+            "example": 1009368
+          },
+          "trades": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number",
+                  "example": 1009351
+                },
+                "quantity": {
+                  "type": "number",
+                  "example": 1
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "userId",
+          "request",
+          "trades"
+        ]
+      },
+      "tradeAccept": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "tradeId": {
+            "type": "string",
+            "example": "000000000000000000000003"
+          }
+        },
+        "required": [
+          "userId",
+          "tradeId"
+        ]
+      },
+      "sell": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "heroId": {
+            "type": "number",
+            "example": 1009368
+          },
+          "quantity": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "userId",
+          "heroId",
+          "quantity"
+        ]
+      },
+      "profileUpdate": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "username": {
+            "type": "string",
+            "example": "demo_afse"
+          },
+          "favhero": {
+            "type": "number",
+            "example": 1009368
+          },
+          "email": {
+            "type": "string",
+            "example": "demo@example.com"
+          },
+          "password": {
+            "$ref": "#/components/schemas/Password"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "profileDelete": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "adminCreate": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          },
+          "title": {
+            "type": "string",
+            "example": "Special pack"
+          },
+          "description": {
+            "type": "string",
+            "example": "Get 9 random heroes"
+          },
+          "heroAmount": {
+            "type": "number",
+            "example": 9
+          },
+          "price": {
+            "type": "number",
+            "example": 2
+          },
+          "expireDate": {
+            "type": "string",
+            "example": "2030-12-31"
+          }
+        },
+        "required": [
+          "userId",
+          "title",
+          "description",
+          "heroAmount",
+          "price"
+        ]
+      },
+      "adminLogin": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "000000000000000000000001"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "Password": {
+        "type": "string",
+        "format": "password",
+        "minLength": 8,
+        "description": "Use at least eight characters with one uppercase letter and one digit. Use a test password only."
+      }
+    }
+  }
+}

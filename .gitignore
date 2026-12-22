@@ -1,0 +1,28 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies, caches and logs
+node_modules/
+coverage/
+.nyc_output/
+*.log
+.cache/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Diagnostics
+core
+core.*
+report.*.json

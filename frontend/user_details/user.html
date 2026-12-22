@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="../common/script.js"></script>
+</head>
+<style>
+    .form-control:focus {
+        border-color: #aa0505;
+        border-width: 3px;
+        box-shadow: none;
+        transition: 0.1s;
+    }
+
+    .form-control {
+        transition: 0.1s ease;
+        box-sizing: border-box;
+    }
+
+    a:active {
+        background-color: #aa0505 !important
+    }
+</style>
+
+<body style="background: linear-gradient(90deg, #751119,#c63c32);">
+    <div id="navbar-container"></div>
+    <script>setup()</script>
+    <div class="container-fluid">
+        <div class="alert alert-danger alert-dismissible fade show  wm-100 mx-auto d-none mt-4" id="alert" role="alert" style="max-width: fit-content">
+            <h6 class="my-auto" id="alert-msg"></h6>
+        </div>
+        <div class="container rounded-5 justify-content-center min-vh-auto text-white mb-4" style="margin-top: 3.5rem; max-width: 1000px; background-color: rgba(0,0,0,.7); box-shadow: 0px 0px 40px #212121; ">
+            <div class="row align-items-center justify-content-between" style="padding-top: 3rem; padding-left: 2.5rem;">
+                <div class="col-auto d-flex align-items-center">
+                    <h1 class="fw-bold ps-3">Hi,</h1>
+                    <h1 class="fw-bold ms-2" id="username-title"></h1>
+                </div>
+                <div class="col-auto me-md-5 mt-3 mt-md-0 mw-100 m-0">
+                    <img src="" class="img-thumbnail m-0 p-0 border-0 rounded-circle border-0" id="favHero-img"
+                        style="max-width: 10rem;">
+                </div>
+            </div>
+            <div class="row" style="padding-left: 3rem; padding-top: 1rem;">
+            </div>
+            <div class="row" style="margin-top: 1rem; margin-left: 4rem;">
+                <div class="d-flex align-items-center flex-wrap">
+                    <h6 class=" m-3" style="min-width: 200px; max-width: 200px;">Username</h6>
+                    <input class="fw-medium form-control" type="text" id="username" aria-label="Username"
+                        style="width: auto;" data-bs-theme="dark" disabled readonly>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 1rem; margin-left: 4rem;">
+                <div class="d-flex align-items-center flex-wrap">
+                    <h6 class=" m-3" style="min-width: 200px;">Favorite hero</h6>
+                    <input class="fw-medium form-control" type="text" id="favoriteHero" aria-label="Favorite hero"   style="width: auto;" data-bs-theme="dark" disabled readonly data-bs-toggle="dropdown">
+                    <ul class="dropdown-menu d-none" id="dropdown" data-bs-theme="dark"></ul>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 1rem; margin-left: 4rem;">
+                <div class="d-flex align-items-center flex-wrap">
+                    <h6 class="m-3" style="min-width: 200px;">Email</h6>
+                    <input class="fw-medium form-control" type="email" id="email" aria-label="Email address"
+                        style="width: auto;" data-bs-theme="dark" disabled readonly>
+                    <div class="invalid-feedback">Please enter a valid email address</div>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 1rem; margin-left: 4rem;">
+                <div class="d-flex align-items-center flex-wrap">
+                    <h6 class="m-3" style="min-width: 200px;">Password</h6>
+                    <input class="fw-medium form-control" type="password" id="password" aria-label="New password"
+                         style="width: auto;" data-bs-theme="dark" disabled readonly>
+                    <div class="invalid-feedback ">Use at least 8 characters, including an uppercase letter and a number.</div>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-between"
+                style="margin-top: 3rem; margin-left: 4rem; padding-bottom: 5rem; margin-right: 4rem;">
+                <button type="button" class="btn btn-primary btn-sm" style="width: auto;" id="edit"
+                    onclick="editProfile()">Edit profile</button>
+                <button type="button" class="btn btn-primary btn-sm d-none" style="width: auto;" id="save"
+                    onclick="saveChanges()">Save changes</button>
+                <button type="button" class="btn btn-primary btn-sm btn-danger" style="width: auto;"
+                    data-bs-toggle="modal" data-bs-target="#deleteAccount">Delete account</button>
+            </div>
+        </div>
+        <div class="modal fade" id="deleteAccount" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog ">
+                <div class="modal-content text-white rounded-4" style="background-color: #212121;">
+                    <div class="modal-header border-0">
+                        <h4 class="modal-title ms-2" id="exampleModalLabel">Delete account</h4>
+                    </div>
+                    <div class="modal-body ms-2">Are you sure you want to delete your account?<br>This action is permanent.</div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">No</button>
+                        <button type="button" class="btn btn-danger" onclick="deleteAccount()">Yes, delete it</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>getProfileDetails()</script>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "afse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A superhero trading card album for the Web and Mobile Programming course",
+  "workspaces": ["backend"],
+  "scripts": {
+    "start": "node backend/index.js",
+    "test": "npm test --workspace afse-backend",
+    "swagger": "npm run swagger --workspace afse-backend",
+    "init-db": "npm run init-db --workspace afse-backend"
+  },
+  "engines": { "node": ">=18.19.0" }
+}

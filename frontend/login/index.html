@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <script src="../common/script.js"></script>
+  <title>Log in</title>
+</head>
+<style>
+  .form-control:focus {
+    border-color: #aa0505;
+    border-width: 3px;
+    box-shadow: none;
+    transition: 0.1s;
+
+  }
+
+  .form-control {
+    transition: 0.1s ease;
+    box-sizing: border-box;
+  }
+</style>
+
+<body>
+  <div id="navbar-container"></div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="d-none d-xl-block col-md-7 p-0">
+        <img src="iron_man.jpg" class="img-fluid  object-fit-cover w-100 h-100">
+      </div>
+      <script>setup()</script>
+      <div class="col-xl-5 col-12" style="background-color: #212121; box-shadow: 0px 0px 40px #212121; backdrop-filter: blur(10px);">
+        <div class="row min-vh-100 align-items-center">
+          <form class="col-8 text-light mx-auto ">
+            <div class="text-center mb-5">
+              <h1>Welcome back</h1>
+            </div>
+            <div class="alert alert-danger alert-dismissible fade show  wm-100 mx-auto d-none mt-4" id="alert" role="alert" style="max-width: fit-content">
+              <h6 class="my-auto" id="alert-msg"></h6>
+            </div>
+            <div class="mt-4" id="username-container">
+              <label for="username" class="form-label">Username</label>
+              <input type="text" class="form-control" id="username" data-bs-theme="dark" aria-describedby="usernameHelp" required>
+              <div class="invalid-feedback">Username must be at least 4 characters long</div>
+            </div>
+            <div class="mt-4">
+              <label for="password" class="form-label">Password</label>
+
+              <input type="password" class="form-control" data-bs-theme="dark" id="password" required>
+              <div class="invalid-feedback">Use at least 8 characters, including an uppercase letter and a number.</div>
+            </div>
+            <div class="text-center">
+              <button type="button" class="btn btn-primary mt-5 px-3 py-2 border-0" onclick="login()" style="background-color: #aa0505;" id="btn-login">Log in</button>
+            </div>
+            <div class="mt-3 d-flex justify-content-center align-items-center" id="register">
+              <span class="me-2">Don't have an account?</span>
+              <button type="button" class="btn btn-link p-0 text-danger text-decoration-none" onclick="createRegisterElements()">Register now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

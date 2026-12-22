@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+  <script src="../common/script.js"></script>
+  <style>
+
+  </style>
+</head>
+
+<body style="background: linear-gradient(90deg, #751119,#c63c32);">
+  <div id="navbar-container" style="margin-bottom: 4rem;"></div>
+  <script>setup()</script>
+  <div class="container-fluid" id="container">
+    <div class="alert alert-danger alert-dismissible fade show  wm-100 mx-auto d-none mt-4" id="alert" role="alert" style="max-width: fit-content">
+      <h6 class="my-auto" id="alert-msg"></h6>
+    </div>
+    <div class="row justify-content-center rounded-4 py-5 mx-auto d-flex p-5 d-none" id="admin-div"  style="background-color: rgba(0, 0, 0, 0.7); margin-top: 4.5rem; max-width: fit-content; box-shadow: 0px 0px 40px #000000 ">
+      <a href="../admin/admin.html" type="button" class="btn btn-outline-warning btn-lg w-auto m-2" style="padding-left: 5rem; padding-right: 5rem;">Create a pack</a>
+    </div>
+    <div class="row justify-content-center rounded-4 py-5 mx-auto d-flex mw-100 d-none" id="special-div"  style="background-color: rgba(0, 0, 0, 0.7); margin-top: 4.5rem; max-width: 80%; box-shadow: 0px 0px 40px #000000 ">
+      <h1 class="text-white fw-bold text-center ">Special offers</h1>
+      <div class="row row-cols-1 row-cols-lg-2 d-flex justify-content-start" id="special"></div>
+    </div>
+    <div class="row justify-content-center rounded-4 py-5 mx-auto d-flex mw-100 d-none" id="standard-div" style="background-color: rgba(0, 0, 0, 0.7); margin-top: 4.5rem; max-width: 80%; box-shadow: 0px 0px 40px #000000">
+      <h1 class="text-white fw-bold text-center ">Packs</h1>
+      <div class="row row-cols-1 row-cols-lg-2 d-flex justify-content-start" id="standard">
+      </div>
+    </div>
+    <div class="row justify-content-center rounded-4 py-5 mx-auto mw-100 d-none" id="gems-div" style="background-color: rgba(0, 0, 0, 0.7); margin-top: 4.5rem; margin-bottom: 3rem; max-width: 80%; box-shadow: 0px 0px 40px #000000">
+      <h1 class="text-white fw-bold text-center ">Gem bundles</h1>
+      <div class="row row-cols-1 row-cols-lg-2 d-flex justify-content-center" id="gems"></div>
+    </div>
+  </div>
+  <script>createShop()</script>
+</body>
+
+</html>
